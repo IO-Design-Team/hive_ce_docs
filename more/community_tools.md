@@ -1,4 +1,4 @@
-# Community tools
+# Community Tools
 
 !> The tools on this page are built and maintained by third parties. They are not endorsed or vetted by the Hive CE maintainers. Review a tool yourself before you add it to your project.
 
