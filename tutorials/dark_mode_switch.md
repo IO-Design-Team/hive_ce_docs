@@ -1,223 +1,28 @@
-# Dark Mode Switch Introduction
+# Dark Mode Switch
 
-In this tutorial we will build a super simple app. It will have a single switch which can toggle between dark mode and light mode. We will use Hive to persist the switch state.
+Save the user's theme preference in Hive and restore it on startup.
 
-## Source Code Live Test
+## Run the sample
 
-(No repository yet.)
+Clone the [samples repository](https://github.com/IO-Design-Team/hive_ce_samples) and run these commands from [`dark_mode_switch/`](https://github.com/IO-Design-Team/hive_ce_samples/tree/master/dark_mode_switch).
 
-Below you can find the final code and test the app.
-
-(Refresh this page to test persistence)
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:hive_ce/hive_ce.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-
-const darkModeBox = 'darkModeTutorial';
-
-void main() async {
-  await Hive.initFlutter();
-  await Hive.openBox(darkModeBox);
-  runApp(MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: Hive.box(darkModeBox).listenable(),
-      builder: (context, box, widget) {
-        final darkMode = box.get('darkMode', defaultValue: false);
-        return MaterialApp(
-          themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
-          darkTheme: ThemeData.dark(),
-          home: Scaffold(
-            body: Center(
-              child: Switch(
-                value: darkMode,
-                onChanged: (val) {
-                  box.put('darkMode', !darkMode);
-                },
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
+```shell
+flutter pub get
+flutter run -d chrome
 ```
 
-## Setup
+Turn on dark mode and reload the app to confirm the switch and theme persist.
 
-First we create a new Flutter project:
+## Generate the adapter
 
-```
-flutter create dark_mode_switch
-```
+Use [`@GenerateAdapters`](/custom-objects/generate_adapters.md) to generate an adapter for Flutter's `ThemeMode` enum. The generated adapter is checked in. If you change the adapter spec, run `dart run build_runner build` and commit `hive_adapters.g.yaml`.
 
-## Dependencies
+[hive_adapters.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/dark_mode_switch/lib/hive/hive_adapters.dart ':include :type=code')
 
-Now we need to add Hive to the `pubspec.yaml` file in the project folder:
+## Read and watch the setting
 
-```yaml
-name: dark_mode_switch
+After `Hive.initFlutter()`, call `Hive.registerAdapters()` before opening `settings` as a `Box<ThemeMode>`. The app reads the saved theme with `settings.get('themeMode')` and defaults to `ThemeMode.light`.
 
-environment:
-  sdk: ^3.0.0
+The switch saves `ThemeMode.dark` or `ThemeMode.light` directly with `settings.put()`. A [`StreamBuilder`](/basics/hive_in_flutter.md) listens to `settings.watch(key: 'themeMode')` so unrelated settings don't trigger a rebuild.
 
-dependencies:
-  flutter:
-    sdk: flutter
-  hive_ce: ^1.3.0
-  hive_ce_flutter: ^0.3.0+1
-
-flutter:
-  uses-material-design: true
-```
-
-## Initialization
-
-Now we can import `hive_ce` and `hive_ce_flutter` to initialize Hive.
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:hive_ce/hive_ce.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-
-const darkModeBox = 'darkModeTutorial';
-
-void main() async {
-  await Hive.initFlutter();
-  await Hive.openBox(darkModeBox);
-  runApp(MyApp());
-}
-```
-
-?> We open the box in the `main()` method, so we can later use `Hive.box()` and avoid dealing with async code.
-
-## Structure of the app
-
-The following is the main structure of our app. A Material themed app with a single `Switch` in the center.
-
-```dart
-import 'package:flutter/material.dart';
-
-void main() async {
-  runApp(MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      darkTheme: ThemeData.dark(),
-      home: Scaffold(
-        body: Center(
-          child: Switch(
-            value: false,
-            onChanged: (val) {},
-          ),
-        ),
-      ),
-    );
-  }
-}
-```
-
-## Persisting the Switch state
-
-Now we read the `darkMode` entry from the box. We provide a `defaultValue` because the value will be `null` when the app starts for the first time.
-
-Based on the `darkMode` value we set the `themeMode` of the `MaterialApp`.
-
-When the user toggles the switch, we update the `darkMode` entry in the box.
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:hive_ce/hive_ce.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-
-const darkModeBox = 'darkModeTutorial';
-
-void main() async {
-  await Hive.initFlutter();
-  await Hive.openBox(darkModeBox);
-  runApp(MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  final box = Hive.box(darkModeBox);
-
-  @override
-  Widget build(BuildContext context) {
-    final darkMode = box.get('darkMode', defaultValue: false);
-    return MaterialApp(
-      themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
-      darkTheme: ThemeData.dark(),
-      home: Scaffold(
-        body: Center(
-          child: Switch(
-            value: darkMode,
-            onChanged: (val) {
-              box.put('darkMode', !darkMode);
-            },
-          ),
-        ),
-      ),
-    );
-  }
-}
-```
-
-?> We can use `Hive.box(darkModeBox)` in `MyApp` because we opened the box before this widget is used.
-
-When you run the example, you will notice that it does not work as intended. The reason is that we don't refresh our widgets based on the changed `darkMode` value.
-
-## Refreshing
-
-The last step is to refresh the app when necessary. The easiest way to refresh widgets based on Hive changes is using `box.listenable()` and `ValueListenableBuilder`.
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:hive_ce/hive_ce.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-
-const darkModeBox = 'darkModeTutorial';
-
-void main() async {
-  await Hive.initFlutter();
-  await Hive.openBox(darkModeBox);
-  runApp(MyApp());
-}
-
-class MyApp extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: Hive.box(darkModeBox).listenable(),
-      builder: (context, box, widget) {
-        final darkMode = box.get('darkMode', defaultValue: false);
-        return MaterialApp(
-          themeMode: darkMode ? ThemeMode.dark : ThemeMode.light,
-          darkTheme: ThemeData.dark(),
-          home: Scaffold(
-            body: Center(
-              child: Switch(
-                value: darkMode,
-                onChanged: (val) {
-                  box.put('darkMode', !darkMode);
-                },
-              ),
-            ),
-          ),
-        );
-      },
-    );
-  }
-}
-```
-
-!> In this example we rebuild the entire app when the `darkMode` value changes. You should only refresh the necessary widgets.
+[main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/dark_mode_switch/lib/main.dart ':include :type=code')

@@ -1,311 +1,40 @@
-# Sketchpad Introduction (WIP)
+# Sketchpad
 
-This tutorial shows you how to make a sketchpad app from scratch! You can draw and Hive will save all of it.
+Sketchpad generates a `TypeAdapter` for `Offset` from `dart:ui` without modifying the SDK or writing an adapter by hand. It stores Flutter `Color` values directly using the built-in `ColorAdapter` registered by `Hive.initFlutter()`.
 
-## Source Code & Live Test
+Each stroke has its own entry in Hive, so Undo and Clear can delete strokes without rewriting the whole drawing.
 
-Here's the source: https://github.com/IO-Design-Team/hive_ce_samples/tree/master/sketchpad
+## Run the sample
 
-Below you can find the final code and test the app.
+Clone the [samples repository](https://github.com/IO-Design-Team/hive_ce_samples) and run these commands from [`sketchpad/`](https://github.com/IO-Design-Team/hive_ce_samples/tree/master/sketchpad).
 
-(Reload to test persistance!)
-
-```dart
-import 'package:flutter/material.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-import 'package:hive_ce/hive_ce.dart';
-
-const sketchBox = 'sketchpadBox';
-
-void main() async {
-  await Hive.initFlutter();
-  Hive.registerAdapter(ColoredPathAdapter());
-  await Hive.openBox<ColoredPath>(sketchBox);
-  runApp(DrawApp());
-}
-
-class DrawApp extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(body: DrawingScreen()),
-    );
-  }
-}
-
-class ColoredPath {
-  static const colors = [
-    Colors.black,
-    Colors.red,
-    Colors.green,
-    Colors.blue,
-    Colors.amber,
-  ];
-
-  static List<Paint> _paints;
-
-  Paint get paint {
-    if (_paints == null) {
-      _paints = [];
-      for (final color in colors) {
-        _paints.add(
-          Paint()
-            ..strokeCap = StrokeCap.round
-            ..isAntiAlias = true
-            ..color = color
-            ..strokeWidth = 3
-            ..style = PaintingStyle.stroke,
-        );
-      }
-    }
-    return _paints[colorIndex];
-  }
-
-  final int colorIndex;
-
-  final path = Path();
-
-  List<Offset> points = [];
-
-  ColoredPath(this.colorIndex);
-
-  void addPoint(Offset point) {
-    if (points.isEmpty) {
-      path.moveTo(point.dx, point.dy);
-    } else {
-      path.lineTo(point.dx, point.dy);
-    }
-    points.add(point);
-  }
-}
-
-class ColoredPathAdapter extends TypeAdapter<ColoredPath> {
-  @override
-  final typeId = 0;
-
-  @override
-  ColoredPath read(BinaryReader reader) {
-    final path = ColoredPath(reader.readByte());
-    final len = reader.readUint32();
-    for (var i = 0; i < len; i++) {
-      path.addPoint(Offset(reader.readDouble(), reader.readDouble()));
-    }
-    return path;
-  }
-
-  @override
-  void write(BinaryWriter writer, ColoredPath obj) {
-    writer.writeByte(obj.colorIndex);
-    writer.writeUint32(obj.points.length);
-    for (final point in obj.points) {
-      writer.writeDouble(point.dx);
-      writer.writeDouble(point.dy);
-    }
-  }
-}
-
-class DrawingScreen extends StatefulWidget {
-  @override
-  _DrawingScreenState createState() => _DrawingScreenState();
-}
-
-class _DrawingScreenState extends State<DrawingScreen> {
-  var selectedColorIndex = 0;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      children: <Widget>[
-        Expanded(
-          child: Stack(
-            children: <Widget>[
-              ValueListenableBuilder(
-                valueListenable: Hive.box<ColoredPath>(sketchBox).listenable(),
-                builder: drawPathsFromBox,
-              ),
-              DrawingArea(selectedColorIndex),
-            ],
-          ),
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-          children: [
-            for (var i = 0; i < ColoredPath.colors.length; i++)
-              buildColorCircle(i),
-            ClearButton(),
-            UndoButton(),
-          ],
-        ),
-        SizedBox(height: 20),
-      ],
-    );
-  }
-
-  Widget drawPathsFromBox(
-      BuildContext context, Box<ColoredPath> box, Widget child) {
-    return Stack(
-      children: <Widget>[
-        for (final path in box.values)
-          CustomPaint(
-            size: Size.infinite,
-            painter: PathPainter(path),
-          ),
-      ],
-    );
-  }
-
-  Widget buildColorCircle(int colorIndex) {
-    final selected = selectedColorIndex == colorIndex;
-    return GestureDetector(
-      onTap: () {
-        setState(() {
-          selectedColorIndex = colorIndex;
-        });
-      },
-      child: ClipOval(
-        child: Container(
-          padding: const EdgeInsets.only(bottom: 16.0),
-          height: selected ? 50 : 36,
-          width: selected ? 50 : 36,
-          color: ColoredPath.colors[colorIndex],
-        ),
-      ),
-    );
-  }
-}
-
-class DrawingArea extends StatefulWidget {
-  final int selectedColorIndex;
-
-  DrawingArea(this.selectedColorIndex);
-
-  @override
-  _DrawingAreaState createState() => _DrawingAreaState();
-}
-
-class _DrawingAreaState extends State<DrawingArea> {
-  var path = ColoredPath(0);
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onPanUpdate: (details) {
-        addPoint(details.globalPosition);
-      },
-      onPanStart: (details) {
-        path = ColoredPath(widget.selectedColorIndex);
-        addPoint(details.globalPosition);
-      },
-      onPanEnd: (details) {
-        Hive.box<ColoredPath>(sketchBox).add(path);
-        setState(() {
-          path = ColoredPath(0);
-        });
-      },
-      child: CustomPaint(
-        size: Size.infinite,
-        painter: PathPainter(path),
-      ),
-    );
-  }
-
-  void addPoint(Offset point) {
-    final renderBox = context.findRenderObject() as RenderBox;
-    setState(() {
-      path.addPoint(renderBox.globalToLocal(point));
-    });
-  }
-}
-
-class PathPainter extends CustomPainter {
-  final ColoredPath path;
-
-  PathPainter(this.path);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawPath(path.path, path.paint);
-  }
-
-  @override
-  bool shouldRepaint(PathPainter oldDelegate) => true;
-}
-
-class ClearButton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: Hive.box<ColoredPath>(sketchBox).listenable(),
-      builder: (context, box, _) {
-        return IconButton(
-          icon: Icon(Icons.delete),
-          onPressed: box.length == 0 ? null : () => box.clear(),
-        );
-      },
-    );
-  }
-}
-
-class UndoButton extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return ValueListenableBuilder(
-      valueListenable: Hive.box<ColoredPath>(sketchBox).listenable(),
-      builder: (context, box, _) {
-        return IconButton(
-          icon: Icon(Icons.undo),
-          onPressed:
-              box.length == 0 ? null : () => box.deleteAt(box.length - 1),
-        );
-      },
-    );
-  }
-}
+```shell
+flutter pub get
+flutter run -d chrome
 ```
 
-## Setup
+Draw two strokes in different colors, undo the second one, and reload to confirm only the first remains. Clear the sketch to remove all saved strokes.
 
-First we create a new Flutter project:
+## Store a stroke
 
-```
-flutter create sketchpad
-```
+The [drawing area](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/drawing_area.dart) collects points as you drag. When the stroke ends, `ColoredPath` makes an immutable copy of the points so clearing the drawing area's list won't erase the saved stroke.
 
-## Dependencies
+[colored_path.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/colored_path.dart ':include :type=code')
 
-We can then go ahead and add `hive_ce` and `hive_ce_flutter` to the `pubspec.yaml` file in the project folder:
+## Generate the adapters
 
-```yaml
-name: sketchpad
+List `AdapterSpec<Offset>()` alongside `AdapterSpec<ColoredPath>()` in [`@GenerateAdapters`](/custom-objects/generate_adapters.md). This works even for SDK and package types you can't annotate. `Color` needs no spec because `Hive.initFlutter()` registers `ColorAdapter`.
 
-environment:
-  sdk: ^3.0.0
+Generated adapters are checked in. If you change the model, run `dart run build_runner build` and commit `hive_adapters.g.yaml`.
 
-dependencies:
-  flutter:
-    sdk: flutter
-  hive_ce: ^1.3.0
-  hive_ce_flutter: ^0.3.0+1
+[hive_adapters.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/hive/hive_adapters.dart ':include :type=code')
 
-flutter:
-  uses-material-design: true
-```
+## Restore and undo strokes
 
-## Initialization
+In `main.dart`, call `Hive.registerAdapters()` after `Hive.initFlutter()` and before opening the `sketch` box so Hive can read saved strokes.
 
-We need to initialize Hive and the `TypeAdapters`.
+[main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/main.dart ':include :type=code')
 
-```dart
-import 'package:flutter/material.dart';
-import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-import 'package:hive_ce/hive_ce.dart';
+The [drawing screen](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/drawing_screen.dart) saves each stroke with `paths.add()`. A `StreamBuilder` listens to `paths.watch()` and redraws the strokes from `paths.values`.
 
-const sketchBox = 'sketchpadBox';
-
-void main() async {
-  await Hive.initFlutter();
-  Hive.registerAdapter(ColoredPathAdapter());
-  await Hive.openBox<ColoredPath>(sketchBox);
-  runApp(DrawApp());
-}
-```
+Undo removes the last stroke with `paths.deleteAt(paths.length - 1)`. Clear empties the box with `paths.clear()`.
