@@ -17,6 +17,7 @@
 
   - [TypeAdapters](/custom-objects/type_adapters.md)
   - [Generate adapters](/custom-objects/generate_adapters.md)
+  - [Field converters](/custom-objects/field_converters.md)
   - [Create adapter manually](/custom-objects/create_adapter_manually.md)
 
 <!-- - Flutter Tutorials

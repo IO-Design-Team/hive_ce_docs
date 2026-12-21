@@ -1,0 +1,147 @@
+# Field converters
+
+Field converters let `@GenerateAdapters` serialize custom field types by converting them to and from an existing Hive-supported type without creating new `typeId`s.
+
+## Creating a converter
+
+Implement `HiveConverter<T, S>` with a `const` constructor, where `T` is the field type and `S` is the Hive-supported storage type:
+
+```dart
+import 'package:hive_ce/hive_ce.dart';
+
+class UriConverter implements HiveConverter<Uri, String> {
+  const UriConverter();
+
+  @override
+  Uri fromHive(String value) => Uri.parse(value);
+
+  @override
+  String toHive(Uri value) => value.toString();
+}
+```
+
+Pass `const` converter instances to the `converters` parameter of `@GenerateAdapters`:
+
+```dart
+import 'package:hive_ce/hive_ce.dart';
+import 'bookmark.dart';
+import 'uri_converter.dart';
+
+@GenerateAdapters(
+  [AdapterSpec<Bookmark>()],
+  converters: [UriConverter()],
+)
+part 'hive_adapters.g.dart';
+```
+
+Then run `dart run build_runner build`. Any `Uri` fields on classes in `specs` will be stored as `String` values.
+
+?> Both `T` and `S` must be non-nullable (`extends Object`).
+
+## Nullability, defaults, and collections
+
+- Nullable fields (`Uri?`) and nullable collection elements (`List<Uri?>`) pass `null` through automatically.
+- Constructor default values are used when reading older boxes that do not contain the field.
+- Converters work inside `List`, `Set`, `Iterable`, and `Map` (including map keys), as well as nested converted collections like `BuiltMap<String, BuiltMap<String, String>>`.
+
+## Generic converters
+
+For generic types such as immutable collections, declare the converter's type parameters in the same order as the target type and omit type arguments when registering:
+
+```dart
+@GenerateAdapters(
+  [AdapterSpec<MyModel>()],
+  converters: [
+    IListConverter(),
+    BuiltMapConverter(),
+  ],
+)
+part 'hive_adapters.g.dart';
+```
+
+The generator fills in the concrete type arguments for each field, so a single `IListConverter()` handles `IList<String>`, `IList<int>`, and any other element type.
+
+If you register a converter with explicit type arguments (such as `IListConverter<int>()`), it only applies to that specific type.
+
+### fast_immutable_collections
+
+```dart
+import 'package:fast_immutable_collections/fast_immutable_collections.dart';
+import 'package:hive_ce/hive_ce.dart';
+
+// Safe because Hive creates a new collection on read
+class IListConverter<T> implements HiveConverter<IList<T>, List<T>> {
+  const IListConverter();
+
+  @override
+  IList<T> fromHive(List<T> value) => value.lockUnsafe;
+
+  @override
+  List<T> toHive(IList<T> value) => value.unlockView;
+}
+
+class ISetConverter<T> implements HiveConverter<ISet<T>, Set<T>> {
+  const ISetConverter();
+
+  @override
+  ISet<T> fromHive(Set<T> value) => value.lockUnsafe;
+
+  @override
+  Set<T> toHive(ISet<T> value) => value.unlockView;
+}
+
+class IMapConverter<K, V> implements HiveConverter<IMap<K, V>, Map<K, V>> {
+  const IMapConverter();
+
+  @override
+  IMap<K, V> fromHive(Map<K, V> value) => value.lockUnsafe;
+
+  @override
+  Map<K, V> toHive(IMap<K, V> value) => value.unlockView;
+}
+```
+
+### built_collection
+
+```dart
+import 'package:built_collection/built_collection.dart';
+import 'package:hive_ce/hive_ce.dart';
+
+class BuiltListConverter<T> implements HiveConverter<BuiltList<T>, List<T>> {
+  const BuiltListConverter();
+
+  @override
+  BuiltList<T> fromHive(List<T> value) => value.build();
+
+  @override
+  List<T> toHive(BuiltList<T> value) => value.asList();
+}
+
+class BuiltSetConverter<T> implements HiveConverter<BuiltSet<T>, Set<T>> {
+  const BuiltSetConverter();
+
+  @override
+  BuiltSet<T> fromHive(Set<T> value) => value.build();
+
+  @override
+  Set<T> toHive(BuiltSet<T> value) => value.asSet();
+}
+
+class BuiltMapConverter<K, V>
+    implements HiveConverter<BuiltMap<K, V>, Map<K, V>> {
+  const BuiltMapConverter();
+
+  @override
+  BuiltMap<K, V> fromHive(Map<K, V> value) => value.build();
+
+  @override
+  Map<K, V> toHive(BuiltMap<K, V> value) => value.asMap();
+}
+```
+
+## Generation errors
+
+Code generation fails if:
+
+- Multiple registered converters match the same type
+- Converters form a cyclic dependency (for example, `A` converts to `List<B>` and `B` converts to `Map<bool, A>`)
