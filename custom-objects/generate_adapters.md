@@ -99,3 +99,7 @@ class Customer {
   });
 }
 ```
+
+## Field converters
+
+If your classes contain field types that Hive does not support natively (such as `Uri` or immutable collections), you can register [Field converters](/custom-objects/field_converters.md) in `@GenerateAdapters` instead of creating manual `TypeAdapter`s.

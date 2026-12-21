@@ -4,6 +4,8 @@
 
 Sometimes it might be necessary to create a custom `TypeAdapter`. You can do that by extending the `TypeAdapter` class. Make sure to specify the generic argument.
 
+?> If you only need to store a custom field type inside generated adapters (such as `Uri` or immutable collections), use a [Field converter](/custom-objects/field_converters.md) instead of writing a manual `TypeAdapter`.
+
 !> Test your custom `TypeAdapter` thoroughly. If it does not work correctly, it may corrupt your box.
 
 It is very easy to implement a `TypeAdapter`. Keep in mind that `TypeAdapter`s have to be immutable! Here is the `DateTimeAdapter` used by Hive internally:
