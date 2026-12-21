@@ -15,20 +15,20 @@ Draw two strokes in different colors, undo the second one, then reload the app. 
 
 ## Store a stroke
 
-The [drawing area](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/drawing_area.dart) collects points as you drag. When you lift your finger or release the mouse, it saves an immutable `ColoredPath` containing the palette index and the points.
+The [drawing area](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/drawing_area.dart) collects points as you drag. When the stroke ends, `ColoredPath` makes an immutable copy of the points so clearing the drawing area's list won't erase the saved stroke.
 
 [colored_path.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/colored_path.dart ':include :type=code')
 
 ## Write a binary adapter
 
-This sample uses a [handwritten adapter](/custom-objects/create_adapter_manually.md) to control the binary format. It writes the color index, the number of points, then the `dx` and `dy` of each `Offset`. The reader uses the count to read exactly that many coordinate pairs in the same order.
+The [handwritten adapter](/custom-objects/create_adapter_manually.md) writes the color index, the point count, then each point's `dx` and `dy`. The reader uses the count to reconstruct one `Offset` per coordinate pair.
 
 [colored_path_adapter.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/colored_path_adapter.dart ':include :type=code')
 
 ## Restore and undo strokes
 
-In [`main.dart`](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/main.dart), register the adapter after `Hive.initFlutter()` and before opening the `Box<ColoredPath>`.
+In [`main.dart`](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/main.dart), register the adapter after `Hive.initFlutter()` and before opening the `sketch` box so Hive can read saved strokes.
 
 [main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/main.dart ':include :type=code')
 
-On the [drawing screen](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/drawing_screen.dart), a `StreamBuilder` listens to `box.watch()` and redraws the saved strokes whenever the box changes. Undo deletes the last entry and Clear empties the box.
+The [drawing screen](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/drawing_screen.dart) saves each stroke with `paths.add()`. A `StreamBuilder` listens to `paths.watch()` and redraws the strokes from `paths.values`. Undo deletes the last entry and Clear empties the box.

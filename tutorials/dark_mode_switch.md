@@ -1,6 +1,6 @@
 # Dark Mode Switch
 
-Save a theme preference in Hive so the app opens with the same theme the next time you use it.
+Save the user's theme preference in Hive and restore it on startup.
 
 ## Run the sample
 
@@ -11,12 +11,12 @@ flutter pub get
 flutter run -d chrome
 ```
 
-Turn on dark mode and reload the app. The switch should still be on and the theme should still be dark.
+Turn on dark mode and reload the app. The switch should stay on and the theme should stay dark.
 
 ## Read and watch the setting
 
-After `Hive.initFlutter()`, open the `settings` box as a `Box<bool>` before calling `runApp()`. That way the first frame can use the saved value of `darkMode`. If the key is missing, the app starts in light mode.
+After `Hive.initFlutter()`, open the `settings` box as a `Box<bool>` before calling `runApp()`. The first frame uses the saved `darkMode` value or defaults to light mode.
 
-The switch writes the new value with `put()`. A [`StreamBuilder`](/basics/hive_in_flutter.md) listens for changes with `box.watch()` and reads the setting from the box on each build. This keeps the switch and the theme in sync without a second copy of the setting.
+The switch saves each change with `settings.put()`. A [`StreamBuilder`](/basics/hive_in_flutter.md) listens to `settings.watch(key: 'darkMode')` so unrelated settings don't trigger a rebuild. The switch and theme both use the same value from the box.
 
 [main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/dark_mode_switch/lib/main.dart ':include :type=code')
