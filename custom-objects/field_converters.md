@@ -36,11 +36,11 @@ part 'hive_adapters.g.dart';
 
 Then run `dart run build_runner build`. Any `Uri` fields on classes in `specs` will be stored as `String` values.
 
-?> The storage type `S` must be non-nullable (`S extends Object`). `null` is reserved for null fields and missing fields when reading older boxes.
+?> Both `T` and `S` must be non-nullable (`extends Object`). Hive handles `null` natively for nullable fields, nullable collection elements, and missing fields when reading older boxes.
 
 ## Nullability, defaults, and collections
 
-- Non-nullable converters like `HiveConverter<Uri, String>` automatically pass `null` through on nullable fields (`Uri?`).
+- Converters automatically pass `null` through on nullable fields (`Uri?`) and nullable collection elements (`List<Uri?>`).
 - Converted fields work with constructor default values when reading older boxes that do not contain the field.
 - Converters work inside `List`, `Set`, `Iterable`, and `Map` (including map keys), as well as nested converted collections like `BuiltMap<String, BuiltMap<String, String>>`.
 
