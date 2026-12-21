@@ -4,7 +4,7 @@
 
 Sometimes it might be necessary to create a custom `TypeAdapter`. You can do that by extending the `TypeAdapter` class. Make sure to specify the generic argument.
 
-?> If you only need to store a custom field type inside generated adapters (such as `Uri` or immutable collections), use a [Field converter](/custom-objects/field_converters.md) instead of writing a manual `TypeAdapter`.
+If you only need to store a custom field type inside generated adapters (such as `Uri` or immutable collections), consider using a [field converter](/custom-objects/field_converters.md) instead.
 
 !> Test your custom `TypeAdapter` thoroughly. If it does not work correctly, it may corrupt your box.
 

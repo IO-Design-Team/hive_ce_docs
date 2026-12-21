@@ -2,11 +2,9 @@
 
 Field converters let `@GenerateAdapters` serialize custom field types by converting them to and from an existing Hive-supported type without creating new `typeId`s.
 
-?> Field converters require `hive_ce` 2.26.0+ and `hive_ce_generator` 1.13.0+.
-
 ## Creating a converter
 
-Implement `HiveConverter<T, S>` with a `const` constructor, where `T` is the field type and `S` is a non-nullable Hive-supported storage type (`S extends Object`):
+Implement `HiveConverter<T, S>` with a `const` constructor, where `T` is the field type and `S` is the Hive-supported storage type:
 
 ```dart
 import 'package:hive_ce/hive_ce.dart';
@@ -48,26 +46,15 @@ Then run `dart run build_runner build`. Any `Uri` fields on classes in `specs` w
 
 ## Generic converters
 
-For generic types such as immutable collections, declare the converter's type parameters in the same order as the target type:
-
-```dart
-class IListConverter<T> implements HiveConverter<IList<T>, List<T>> {
-  const IListConverter();
-
-  @override
-  IList<T> fromHive(List<T> value) => value.lockUnsafe;
-
-  @override
-  List<T> toHive(IList<T> value) => value.unlockView;
-}
-```
-
-Omit type arguments when registering the converter:
+For generic types such as immutable collections, declare the converter's type parameters in the same order as the target type and omit type arguments when registering:
 
 ```dart
 @GenerateAdapters(
   [AdapterSpec<MyModel>()],
-  converters: [IListConverter()],
+  converters: [
+    IListConverter(),
+    BuiltMapConverter(),
+  ],
 )
 part 'hive_adapters.g.dart';
 ```
@@ -75,8 +62,6 @@ part 'hive_adapters.g.dart';
 The generator fills in the concrete type arguments for each field, so a single `IListConverter()` handles `IList<String>`, `IList<int>`, and any other element type.
 
 If you register a converter with explicit type arguments (such as `IListConverter<int>()`), it only applies to that specific type.
-
-## Collection converter examples
 
 ### fast_immutable_collections
 
