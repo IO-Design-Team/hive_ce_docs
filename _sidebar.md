@@ -20,12 +20,12 @@
   - [Field converters](/custom-objects/field_converters.md)
   - [Create adapter manually](/custom-objects/create_adapter_manually.md)
 
-<!-- - Flutter Tutorials
+- Flutter Tutorials
 
   - [Dark Mode Switch](/tutorials/dark_mode_switch.md)
   - [Favorite Books](/tutorials/favorite_books.md)
   - [Sketchpad](/tutorials/sketchpad.md)
-  - [Contacts](/tutorials/contacts.md) -->
+  - [Contacts](/tutorials/contacts.md)
 
 - Advanced
 
