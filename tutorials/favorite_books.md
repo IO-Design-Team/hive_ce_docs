@@ -13,7 +13,7 @@ flutter pub get
 flutter run -d chrome
 ```
 
-Tap the heart next to the third book. Reload the app and check that the heart is still red. Tap it again to remove the favorite.
+Tap the heart on the third book, reload to confirm it persists, then tap it again to remove it.
 
 ## Choose a key for each book
 

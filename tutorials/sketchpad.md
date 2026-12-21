@@ -11,7 +11,7 @@ flutter pub get
 flutter run -d chrome
 ```
 
-Draw two strokes in different colors, undo the second one, then reload the app. The first stroke should still be there. Clear the sketch to remove all saved strokes.
+Draw two strokes in different colors, undo the second one, and reload to confirm only the first remains. Clear the sketch to remove all saved strokes.
 
 ## Store a stroke
 
@@ -27,7 +27,7 @@ The [handwritten adapter](/custom-objects/create_adapter_manually.md) writes the
 
 ## Restore and undo strokes
 
-In [`main.dart`](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/main.dart), register the adapter after `Hive.initFlutter()` and before opening the `sketch` box so Hive can read saved strokes.
+In `main.dart`, register the adapter after `Hive.initFlutter()` and before opening the `sketch` box so Hive can read saved strokes.
 
 [main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/main.dart ':include :type=code')
 
