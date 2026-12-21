@@ -19,15 +19,17 @@ The [drawing area](https://github.com/IO-Design-Team/hive_ce_samples/blob/master
 
 [colored_path.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/colored_path.dart ':include :type=code')
 
-## Write a binary adapter
+## Generate the adapters
 
-The [handwritten adapter](/custom-objects/create_adapter_manually.md) writes the color index, the point count, then each point's `dx` and `dy`. The reader uses the count to reconstruct one `Offset` per coordinate pair.
+Use [`@GenerateAdapters`](/custom-objects/generate_adapters.md) to generate adapters for `ColoredPath` and Flutter's `Offset` type. You can store the stroke's `Color` directly because `Hive.initFlutter()` registers the built-in `ColorAdapter`.
 
-[colored_path_adapter.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/colored_path_adapter.dart ':include :type=code')
+Generated adapters are checked in. If you change the model, run `dart run build_runner build` and commit `hive_adapters.g.yaml`.
+
+[hive_adapters.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/hive/hive_adapters.dart ':include :type=code')
 
 ## Restore and undo strokes
 
-In `main.dart`, register the adapter after `Hive.initFlutter()` and before opening the `sketch` box so Hive can read saved strokes.
+In `main.dart`, call `Hive.registerAdapters()` after `Hive.initFlutter()` and before opening the `sketch` box so Hive can read saved strokes.
 
 [main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/main.dart ':include :type=code')
 
