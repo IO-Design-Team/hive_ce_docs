@@ -26,7 +26,7 @@ final collection = await BoxCollection.open(
   // Path where to store your boxes (Only used in Flutter / Dart IO)
   path: './',
   // Key to encrypt your boxes (Only used in Flutter / Dart IO)
-  key: HiveCipherImpl(),
+  key: HiveAesCipher(Hive.generateSecureKey()),
 );
 
 // Open your boxes. Optional: Give it a type.

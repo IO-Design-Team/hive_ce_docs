@@ -100,6 +100,17 @@ class Customer {
 }
 ```
 
+## Ignoring fields
+
+To exclude specific fields from a generated adapter, pass their names to `ignoredFields` on `AdapterSpec`:
+
+```dart
+@GenerateAdapters([
+  AdapterSpec<Person>(ignoredFields: {'tempCache'}),
+])
+part 'hive_adapters.g.dart';
+```
+
 ## Field converters
 
 If your classes contain field types that Hive does not support natively (such as `Uri` or immutable collections), you can register [field converters](/custom-objects/field_converters.md) in `@GenerateAdapters` instead of creating manual `TypeAdapter`s.

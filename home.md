@@ -42,7 +42,7 @@ Hive supports all primitive types, `List`, `Set`, `Map`, `DateTime`, `Duration`,
 import 'package:hive_ce/hive_ce.dart';
 
 void main() async {
-  Hive.init('somePath') // not needed in browser
+  Hive.init('somePath'); // not needed in browser
 
   final box = await Hive.openBox('testBox');
 

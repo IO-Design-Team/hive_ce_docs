@@ -6,7 +6,7 @@ Hive supports all platforms supported by Flutter.
 
 Before you can open a box, Hive needs to know where it can store its data. Android and iOS have very strict rules for allowed directories. You can use the `path_provider` package to get a valid directory.
 
-The `hive_ce_flutter` package provides the `Hive.initFlutter()` extension method which handles everything for you.
+The `hive_ce_flutter` package provides the `Hive.initFlutter()` extension method which handles everything for you. It also registers `ColorAdapter` and `TimeOfDayAdapter`, enables native zlib CRC32 acceleration for faster opening of large boxes, and flushes open boxes automatically when the app is paused.
 
 ## Listening for changes
 
