@@ -21,7 +21,6 @@ final box = await Hive.openBox<E>('testBox');
 | crashRecovery      | If your app is killed while a write operations is running, the last entry might be corrupted. This entry is deleted automatically when the app starts again. If you don't want this behavior, you can disable it. |
 | path               | By default, boxes are stored in the directory given to `Hive.init()`. With this parameter you can specify the location where the box should be stored.                                                            |
 | bytes              | Instead of using a file as backend, you can provide the box in binary form and open an in-memory box.                                                                                                             |
-| collection         | Optional collection subdirectory name used to group boxes.                                                                                                                                                        |
 | `E`                | The optional type parameter specifies the type of the values in the box.                                                                                                                                          |
 
 If the box is already open, it is returned immediately and all supplied parameters are ignored.
