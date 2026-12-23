@@ -15,7 +15,7 @@ final box = await Hive.openBox<E>('testBox');
 | Parameter          | Description                                                                                                                                                                                                       |
 | :----------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | name               | The name of the box specifies the storage location and is used to check if a box already exists. It is **case-insensitive**.                                                                                      |
-| encryptionKey      | The key has to be a byte array with length 32 and is used to encrypt and decrypt all values in the box.                                                                                                           |
+| encryptionCipher   | A `HiveCipher` (such as `HiveAesCipher` with a 32-byte key) used to encrypt and decrypt all values in the box.                                                                                                    |
 | keyComparator      | By default, keys are sorted lexicographically. This parameters allows you to provide a custom sorting order.                                                                                                      |
 | compactionStrategy | Specify your own rules for automatic compaction.                                                                                                                                                                  |
 | crashRecovery      | If your app is killed while a write operations is running, the last entry might be corrupted. This entry is deleted automatically when the app starts again. If you don't want this behavior, you can disable it. |
@@ -50,6 +50,8 @@ await box.close();
 ```
 
 Before your application exits, you should call `Hive.close()` to close all open boxes. Don't worry if the app is killed before you close Hive, it doesn't matter.
+
+To make sure pending writes are flushed to disk without closing boxes, call `await box.flush()` for a single box or `await Hive.flush()` (or `await IsolatedHive.flush()`) for all open boxes.
 
 ## Type parameter: Box&lt;E&gt;
 
