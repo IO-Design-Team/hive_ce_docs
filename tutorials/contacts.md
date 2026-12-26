@@ -19,11 +19,11 @@ Add two contacts, then long-press the first and confirm deletion. Reload the app
 
 The immutable `Contact` model includes a `Relationship` enum.
 
-[contact.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/contacts/lib/contact.dart ':include :type=code')
+<<< @/.vitepress/samples/contacts/lib/contact.dart
 
 List both types in [`@GenerateAdapters`](/custom-objects/generate_adapters.md). Generated adapters are checked in. If you change the model, run `dart run build_runner build` and commit `hive_adapters.g.yaml`.
 
-[hive_adapters.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/contacts/lib/hive/hive_adapters.dart ':include :type=code')
+<<< @/.vitepress/samples/contacts/lib/hive/hive_adapters.dart
 
 ## Add and delete contacts
 
@@ -33,4 +33,4 @@ When the [form](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/co
 
 Each row gets its key with `contacts.keyAt(index)`. Even if the list changes while the dialog is open, `contacts.delete(key)` still targets the selected contact.
 
-[main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/contacts/lib/main.dart ':include :type=code')
+<<< @/.vitepress/samples/contacts/lib/main.dart

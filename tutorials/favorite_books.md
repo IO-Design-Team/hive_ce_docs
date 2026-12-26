@@ -23,4 +23,4 @@ If the third book is your only favorite, its key is `2` and its [index in the bo
 
 A `StreamBuilder` listens to `favorites.watch()` and rebuilds the list when favorites change. Each row uses `favorites.containsKey(index)` to choose the heart icon.
 
-[main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/favorite_books/lib/main.dart ':include :type=code')
+<<< @/.vitepress/samples/favorite_books/lib/main.dart

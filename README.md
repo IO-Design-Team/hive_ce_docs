@@ -6,8 +6,16 @@ To contribute, please open pull requests against the `master` branch.
 
 ### Viewing the docs locally
 
-You can run a local preview of the docs by running the following command in the project folder:
+Install dependencies and start the VitePress dev server:
 
 ```sh
-npx docsify-cli serve
+npm install
+npm run dev
+```
+
+To build the static site locally:
+
+```sh
+npm run build
+npm run preview
 ```

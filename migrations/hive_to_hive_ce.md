@@ -34,4 +34,5 @@ import 'package:hive_ce/hive_ce.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 ```
 
-!> Data from Hive v4 IS NOT compatible with Hive CE
+> [!WARNING]
+> Data from Hive v4 IS NOT compatible with Hive CE

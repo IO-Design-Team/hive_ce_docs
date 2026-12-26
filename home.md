@@ -22,7 +22,8 @@ Initializes Hive with a valid directory in your app files. You can also provide 
 await Hive.initFlutter();
 ```
 
-?> Use `Hive.init()` for non-Flutter apps.
+> [!TIP]
+> Use `Hive.init()` for non-Flutter apps.
 
 ## Open a Box
 
@@ -32,7 +33,8 @@ All of your data is stored in boxes.
 final box = await Hive.openBox('testBox');
 ```
 
-?> You may call `box('testBox')` to get the singleton instance of an already opened box.
+> [!TIP]
+> You may call `box('testBox')` to get the singleton instance of an already opened box.
 
 ## Read & Write
 

@@ -1,6 +1,7 @@
-!> Usage of `HiveObject` requires that your model classes have mutable fields. Prefer using immutable model classes instead.
-
 # HiveObject
+
+> [!WARNING]
+> Usage of `HiveObject` requires that your model classes have mutable fields. Prefer using immutable model classes instead.
 
 When you store custom objects in Hive you can extend `HiveObject` to manage your objects easily.`HiveObject` provides the key of your object and useful helper methods like `save()` or `delete()`.
 

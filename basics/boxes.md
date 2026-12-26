@@ -41,7 +41,8 @@ This method is especially useful for Flutter apps because you don't need to pass
 
 If you don't need a box again, you should close it. All cached keys and values of the box will be dropped from memory and the box file is closed after all active read and write operations finished.
 
-?> It is perfectly fine to leave a box open for the runtime of the app. If you need a box again in the future, just leave it open.
+> [!TIP]
+> It is perfectly fine to leave a box open for the runtime of the app. If you need a box again in the future, just leave it open.
 
 ```dart
 final box = await Hive.openBox('myBox');
@@ -76,4 +77,5 @@ Hive.box('users'); // ERROR
 Hive.box<Dog>('users'); // ERROR
 ```
 
-!> Iterables and maps of custom types like `Box<List<User>>` are unsupported due to Dart limitations.
+> [!WARNING]
+> Iterables and maps of custom types like `Box<List<User>>` are unsupported due to Dart limitations.

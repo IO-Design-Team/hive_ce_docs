@@ -32,4 +32,5 @@ There are also `getAt()`, `putAt()` and `deleteAt()` methods to access or change
 
 By default, String keys are sorted lexicographically and they have also indices.
 
-?> Even if you only use auto increment keys, you should not rely on keys and indices being the same.
+> [!TIP]
+> Even if you only use auto increment keys, you should not rely on keys and indices being the same.

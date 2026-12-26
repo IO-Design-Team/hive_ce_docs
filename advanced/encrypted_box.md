@@ -31,7 +31,8 @@ void main() async {
 }
 ```
 
-!> The example above stores the encryption key using the [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage) package, but you can use any package/method you prefer for securely storing the encryption key when your application is closed.
+> [!WARNING]
+> The example above stores the encryption key using the [flutter_secure_storage](https://pub.dev/packages/flutter_secure_storage) package, but you can use any package/method you prefer for securely storing the encryption key when your application is closed.
 
 ## Important:
 

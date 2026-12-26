@@ -36,7 +36,8 @@ part 'hive_adapters.g.dart';
 
 Then run `dart run build_runner build`. Any `Uri` fields on classes in `specs` will be stored as `String` values.
 
-?> Both `T` and `S` must be non-nullable (`extends Object`).
+> [!TIP]
+> Both `T` and `S` must be non-nullable (`extends Object`).
 
 ## Nullability, defaults, and collections
 

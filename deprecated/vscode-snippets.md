@@ -1,6 +1,7 @@
-!> This is irrelevant when using the `GenerateAdapters` annotation
-
 # Snippets for VSCode
+
+> [!WARNING]
+> This is irrelevant when using the `GenerateAdapters` annotation
 
 Thanks to [@peekpt](https://github.com/peekpt), there are now snippets for building model classes for Hive. They allow you to write `HiveObjects` in record time:
 

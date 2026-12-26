@@ -1,0 +1,48 @@
+:root {
+  --vp-c-brand-1: #B45309;
+  --vp-c-brand-2: #D97706;
+  --vp-c-brand-3: #F59E0B;
+  --vp-c-brand-soft: rgba(245, 158, 11, 0.14);
+
+  --vp-button-brand-border: transparent;
+  --vp-button-brand-text: #FFFFFF;
+  --vp-button-brand-bg: #D97706;
+  --vp-button-brand-hover-border: transparent;
+  --vp-button-brand-hover-text: #FFFFFF;
+  --vp-button-brand-hover-bg: #B45309;
+  --vp-button-brand-active-border: transparent;
+  --vp-button-brand-active-text: #FFFFFF;
+  --vp-button-brand-active-bg: #92400E;
+
+  --vp-home-hero-name-color: transparent;
+  --vp-home-hero-name-background: linear-gradient(120deg, #B45309 10%, #F59E0B 60%, #EA580C 100%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(253, 224, 71, 0.35) 50%, rgba(234, 88, 12, 0.3) 50%);
+  --vp-home-hero-image-filter: blur(56px);
+}
+
+.dark {
+  --vp-c-brand-1: #FBBF24;
+  --vp-c-brand-2: #F59E0B;
+  --vp-c-brand-3: #D97706;
+  --vp-c-brand-soft: rgba(245, 158, 11, 0.16);
+
+  --vp-c-bg: #141417;
+  --vp-c-bg-alt: #101013;
+  --vp-c-bg-elv: #1B1B1F;
+  --vp-c-bg-soft: #1C1C21;
+
+  --vp-button-brand-text: #141417;
+  --vp-button-brand-bg: #F59E0B;
+  --vp-button-brand-hover-text: #141417;
+  --vp-button-brand-hover-bg: #FBBF24;
+  --vp-button-brand-active-text: #141417;
+  --vp-button-brand-active-bg: #D97706;
+
+  --vp-home-hero-name-background: linear-gradient(120deg, #FDE047 10%, #F59E0B 60%, #EA580C 100%);
+  --vp-home-hero-image-background-image: linear-gradient(-45deg, rgba(253, 224, 71, 0.28) 50%, rgba(234, 88, 12, 0.28) 50%);
+}
+
+.VPNavBarTitle .logo {
+  height: 28px;
+  width: auto;
+}
