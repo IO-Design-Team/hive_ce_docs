@@ -19,7 +19,7 @@ Draw two strokes in different colors, undo the second one, and reload to confirm
 
 The [drawing area](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/drawing_area.dart) collects points as you drag. When the stroke ends, `ColoredPath` makes an immutable copy of the points so clearing the drawing area's list won't erase the saved stroke.
 
-[colored_path.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/colored_path.dart ':include :type=code')
+<<< @/.vitepress/samples/sketchpad/lib/colored_path.dart
 
 ## Generate the adapters
 
@@ -27,13 +27,13 @@ List `AdapterSpec<Offset>()` alongside `AdapterSpec<ColoredPath>()` in [`@Genera
 
 Generated adapters are checked in. If you change the model, run `dart run build_runner build` and commit `hive_adapters.g.yaml`.
 
-[hive_adapters.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/hive/hive_adapters.dart ':include :type=code')
+<<< @/.vitepress/samples/sketchpad/lib/hive/hive_adapters.dart
 
 ## Restore and undo strokes
 
 In `main.dart`, call `Hive.registerAdapters()` after `Hive.initFlutter()` and before opening the `sketch` box so Hive can read saved strokes.
 
-[main.dart](https://raw.githubusercontent.com/IO-Design-Team/hive_ce_samples/master/sketchpad/lib/main.dart ':include :type=code')
+<<< @/.vitepress/samples/sketchpad/lib/main.dart
 
 The [drawing screen](https://github.com/IO-Design-Team/hive_ce_samples/blob/master/sketchpad/lib/drawing_screen.dart) saves each stroke with `paths.add()`. A `StreamBuilder` listens to `paths.watch()` and redraws the strokes from `paths.values`.
 

@@ -1,6 +1,7 @@
 # Community Tools
 
-!> The tools on this page are built and maintained by third parties. They are not endorsed or vetted by the Hive CE maintainers. Review a tool yourself before you add it to your project.
+> [!WARNING]
+> The tools on this page are built and maintained by third parties. They are not endorsed or vetted by the Hive CE maintainers. Review a tool yourself before you add it to your project.
 
 Packages and tools built around Hive CE. To add one, open a pull request that edits this page.
 

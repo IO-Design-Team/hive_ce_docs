@@ -1,0 +1,14 @@
+{
+  "name": "hive_ce_docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch-samples": "node scripts/fetch-samples.mjs",
+    "dev": "node scripts/fetch-samples.mjs && vitepress dev",
+    "build": "node scripts/fetch-samples.mjs && vitepress build",
+    "preview": "vitepress preview"
+  },
+  "devDependencies": {
+    "vitepress": "^1.6.4"
+  }
+}

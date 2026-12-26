@@ -12,7 +12,8 @@ BoxCollections might be useful for some box hierarchy and development experience
 
 Custom objects must be json serializable in order to be used with BoxCollections.
 
-?> For an object to be json serializable, it must implement a `toJson` method and a `fromJson` constructor. These can be generated using the [json_serializable](https://pub.dev/packages/json_serializable) package.
+> [!TIP]
+> For an object to be json serializable, it must implement a `toJson` method and a `fromJson` constructor. These can be generated using the [json_serializable](https://pub.dev/packages/json_serializable) package.
 
 ## Usage
 

@@ -1,6 +1,7 @@
-!> Use a [GenerateAdapters](/custom-objects/generate_adapters.md) annotation instead.
-
 # Generate adapter
+
+> [!WARNING]
+> Use a [GenerateAdapters](/custom-objects/generate_adapters.md) annotation instead.
 
 The [hive_ce_generator](https://pub.dev/packages/hive_ce_generator) package can automatically generate `TypeAdapter`s for almost any class.
 

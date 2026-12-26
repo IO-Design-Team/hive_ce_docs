@@ -1,6 +1,7 @@
-!> Use `box.watch()` with `StreamBuilder` instead.
+# ValueListenable
 
-## ValueListenable
+> [!WARNING]
+> Use `box.watch()` with `StreamBuilder` instead.
 
 If you want your widgets to refresh based on the data stored in Hive, you can use the `ValueListenableBuilder`. The `box.listenable()` method provides a `ValueListenable` which can also be used with the `provider` package.
 
