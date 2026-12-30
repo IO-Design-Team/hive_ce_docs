@@ -90,7 +90,7 @@ For updating the enum, the same rules apply as above.
 
 ## Default value
 
-You can provide default values to properties and fields in the constructor (or `@Default(...)` with `freezed`).
+You can provide default values to properties and fields by providing a default value in the constructor.
 
 ```dart
 class Customer {
