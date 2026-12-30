@@ -10,6 +10,9 @@ HiveLogger.level = HiveLoggerLevel.error;
 HiveLogger.unsafeIsolateWarning = false;
 ```
 
+> [!TIP]
+> When using `IsolatedHive`, configure `HiveLogger` before calling `IsolatedHive.init()` or `IsolatedHive.initFlutter()` so the settings are forwarded to the worker isolate.
+
 ## Warning flags
 
 | Flag                         | Triggers when                                                                  |
