@@ -28,7 +28,7 @@ You may be using multiple isolates without even realizing it. Here are some comm
 
 - Most methods are asynchronous due to isolate communication
 - `IsolatedHive` does not support `HiveObject` or `HiveList`
-- Isolate communication does add some overhead
+- Isolate communication adds overhead to non-lazy reads and bulk writes, though synchronous file I/O in the worker isolate can make individual writes, lazy reads, and compaction faster than `Hive` (see the [benchmarks](https://github.com/IO-Design-Team/hive_ce#benchmarks))
 
 > [!TIP]
 > On web, `IsolatedHive` directly calls `Hive` since web does not support isolates
