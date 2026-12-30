@@ -1,21 +1,11 @@
 # Logging
 
-Hive CE has a configurable logging system via `HiveLogger`.
+Hive CE has a configurable logging system
 
 ```dart
-// Configure the overall logging level (defaults to debug in debug mode, info in release)
+// Configure the overall logging level
 HiveLogger.level = HiveLoggerLevel.error;
 
-// Disable individual warnings (all enabled by default)
+// Disable the unsafe isolate warning
 HiveLogger.unsafeIsolateWarning = false;
 ```
-
-## Warning flags
-
-| Flag                         | Triggers when                                                                  |
-| :--------------------------- | :----------------------------------------------------------------------------- |
-| `bigIntWarning`              | Writing integers `>= 2^53` (potential 64-bit float precision loss).            |
-| `unsafeIsolateWarning`       | Calling `Hive.init()` from a non-main isolate.                                 |
-| `unmatchedIsolationWarning`  | Opening a box with `Hive` that was previously opened with `IsolatedHive`.      |
-| `noIsolateNameServerWarning` | Initializing `IsolatedHive` without an `IsolateNameServer`.                    |
-| `crcRecomputeWarning`        | Reading legacy encrypted `IsolatedHive` frames that require CRC recomputation. |
