@@ -16,7 +16,7 @@ Hive.registerAdapter(MyObjectAdapter());
 > Make sure to use `typeId`s consistently. Your changes have to be compatible to previous versions of the box.
 
 > [!TIP]
-> It's recommended to register all `TypeAdapter`s before opening any boxes.
+> It's recommended to register all `TypeAdapter`s before opening any boxes. To replace an already registered adapter for a type or `typeId`, pass `override: true`: `Hive.registerAdapter(MyObjectAdapter(), override: true)`.
 
 ```dart
 import 'package:hive_ce/hive_ce.dart';

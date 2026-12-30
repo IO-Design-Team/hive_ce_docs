@@ -1,6 +1,6 @@
 # Modelling data
 
-Hive does not have a query language and only has limited support for sorting, which is not necessarily a disadvantage, as you can see in the benchmark. Sorting and filtering are much faster if you do it yourself in Dart.
+Hive does not have a query language and only has limited support for sorting, which is not necessarily a disadvantage, as you can see in the [benchmarks](https://github.com/IO-Design-Team/hive_ce#benchmarks). Sorting and filtering are much faster if you do it yourself in Dart.
 
 Since key-value stores are really simple, data can be modeled in a less complicated manner than, for example, in SQLite. There is no schema, and you can store objects of different types in the same box. But there are a few things you should keep in mind.
 

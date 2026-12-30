@@ -10,12 +10,12 @@ If you only need to store a custom field type inside generated adapters (such as
 > [!WARNING]
 > Test your custom `TypeAdapter` thoroughly. If it does not work correctly, it may corrupt your box.
 
-It is very easy to implement a `TypeAdapter`. Keep in mind that `TypeAdapter`s have to be immutable! Here is the `DateTimeAdapter` used by Hive internally:
+It is very easy to implement a `TypeAdapter`. Keep in mind that `TypeAdapter`s have to be immutable! Here is a simple example of a `TypeAdapter` for `DateTime`:
 
 ```dart
-class DateTimeAdapter extends TypeAdapter<DateTime> {
+class CustomDateTimeAdapter extends TypeAdapter<DateTime> {
   @override
-  final typeId = 16;
+  final typeId = 27;
 
   @override
   DateTime read(BinaryReader reader) {

@@ -5,7 +5,7 @@
 
 The [hive_ce_generator](https://pub.dev/packages/hive_ce_generator) package can automatically generate `TypeAdapter`s for almost any class.
 
-1. To generate a `TypeAdapter` for a class, annotate it with `@HiveType` and provide a `typeId` (between 0 and 223)
+1. To generate a `TypeAdapter` for a class, annotate it with `@HiveType` and provide a `typeId` (between 0 and 65,439)
 2. Annotate all fields which should be stored with `@HiveField`
 3. Run build task `dart run build_runner build`
 4. [Register](/custom-objects/type_adapters.md) the generated adapter

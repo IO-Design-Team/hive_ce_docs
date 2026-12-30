@@ -27,7 +27,7 @@ Some migrations may require manual modifications to the Hive schema file. One ex
 
 ### hive_registrar.g.dart
 
-This file contains an extension method to register all generated adapters.
+This file contains `HiveRegistrar` (`Hive.registerAdapters()`) and `IsolatedHiveRegistrar` (`IsolatedHive.registerAdapters()`) extension methods to register all generated adapters discovered under `lib/`.
 
 ### Example
 
@@ -90,7 +90,7 @@ For updating the enum, the same rules apply as above.
 
 ## Default value
 
-You can provide default values to properties and fields by providing a default value in the constructor.
+You can provide default values to properties and fields by providing a default value in the constructor (or using `@Default(...)` with `freezed`).
 
 ```dart
 class Customer {
@@ -100,6 +100,19 @@ class Customer {
     this.balance = 0,
   });
 }
+```
+
+## Configuring type IDs
+
+By default, `@GenerateAdapters` assigns sequential `typeId`s starting at `0`. You can customize the starting ID with `firstTypeId` and skip IDs used by manual adapters or other packages with `reservedTypeIds`:
+
+```dart
+@GenerateAdapters(
+  [AdapterSpec<Person>()],
+  firstTypeId: 10,
+  reservedTypeIds: {27},
+)
+part 'hive_adapters.g.dart';
 ```
 
 ## Ignoring fields
