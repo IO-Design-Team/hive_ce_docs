@@ -18,11 +18,11 @@ Each box has its own file in the home directory \(the one you set using `Hive.in
 
 ## Does Hive persist data immediately?
 
-Yes.
+Writes are applied in memory immediately and written to disk asynchronously. Await the write `Future` and call `flush()` when you need to guarantee data is on disk.
 
 ## What happens if my app is killed?
 
-The worst thing that can happen is that you lose the last entry if it isn't written completely yet. Hive has built-in integrity checking and crash recovery and takes care of everything.
+Pending writes that have not been flushed may be lost. Any incomplete final entry is automatically discarded on the next open via Hive's crash recovery.
 
 ## Why is `box.get()` synchronous? Isn't that slow?
 

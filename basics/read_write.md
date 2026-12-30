@@ -18,7 +18,7 @@ If the key does not exist, `null` is returned. Optionally you can specify a `def
 final height = box.get('randomKey', defaultValue: 17.5);
 ```
 
-Iterables of types other than `int`, `double`, `bool`, or `String` returned by `get()` are always of type `Iterable<dynamic>` \(Maps of type `Map<dynamic, dynamic>`\). Use `iterable.cast<SomeType>()` to cast them to a specific type.
+`List`s of `int`, `double`, `bool`, or `String` and `Set`s of `int`, `double`, or `String` preserve their element type. Other `List`s and `Set`s are returned as `List<dynamic>` / `Set<dynamic>` (use `.cast<T>()`), and `Map`s as `Map<dynamic, dynamic>` (use `.cast<K, V>()`).
 
 ## Every object only exists once
 
@@ -48,7 +48,7 @@ In the sample above, only the cached object has been changed and not the underly
 
 ## Write
 
-Writing to a box is almost like writing to a map. All keys have to be ASCII Strings with a max length of 255 chars or unsigned 32 bit integers.
+Writing to a box is almost like writing to a map. Keys must be UTF-8 strings (max 255 bytes) or unsigned 32-bit integers.
 
 ```dart
 final box = Hive.box('myBox');
@@ -79,10 +79,10 @@ print(box.get('key')); // value
 final lazyBox = await Hive.openLazyBox('lazyBox');
 
 final future = lazyBox.put('key', 'value');
-print(lazyBox.get('key')); // null
+print(await lazyBox.get('key')); // null
 
 await future;
-print(lazyBox.get('key')); // value
+print(await lazyBox.get('key')); // value
 ```
 
 ## Delete

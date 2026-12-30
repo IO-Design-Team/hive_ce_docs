@@ -34,7 +34,7 @@ final box = await Hive.openBox('testBox');
 ```
 
 > [!TIP]
-> You may call `box('testBox')` to get the singleton instance of an already opened box.
+> You may call `Hive.box('testBox')` to get the singleton instance of an already opened box.
 
 ## Read & Write
 

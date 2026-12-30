@@ -12,6 +12,8 @@ When you want Hive to use a `TypeAdapter`, you have to register it. Two things a
 Hive.registerAdapter(MyObjectAdapter());
 ```
 
+Pass `override: true` to replace an existing adapter.
+
 > [!TIP]
 > Make sure to use `typeId`s consistently. Your changes have to be compatible to previous versions of the box.
 

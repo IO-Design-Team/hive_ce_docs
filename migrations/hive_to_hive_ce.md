@@ -34,5 +34,8 @@ import 'package:hive_ce/hive_ce.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 ```
 
+> [!NOTE]
+> `Hive.initFlutter()` in `hive_ce_flutter` automatically registers `ColorAdapter` and `TimeOfDayAdapter`. If your app previously registered them manually, remove those calls.
+
 > [!WARNING]
 > Data from Hive v4 IS NOT compatible with Hive CE

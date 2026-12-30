@@ -1,6 +1,6 @@
 # DevTools extension
 
-When your app is running in debug mode, you can use the Hive CE Inspector to inspect boxes
+When your app is running in debug mode, you can use the Hive CE Inspector to inspect open `Hive` and `IsolatedHive` boxes (including lazy and encrypted boxes).
 
 ## Opening the inspector
 

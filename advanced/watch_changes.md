@@ -1,6 +1,6 @@
 # Watch changes
 
-If you want to get notified about changes in a box, you can subscribe to the `Stream` returned by `box.watch()`. Every `put()`, `putAll()`, `delete()` and `deleteAll()` operation is broadcasted to that stream.
+If you want to get notified about changes in a box, you can subscribe to the `Stream` returned by `box.watch()`. Every write and delete operation is broadcast to that stream.
 
 In Flutter apps you can rebuild widgets every time the box changes.
 
@@ -22,6 +22,9 @@ void main() async {
   box.delete('someKey');
 }
 ```
+
+> [!TIP]
+> On delete, `event.value` holds the deleted value for regular boxes (`null` for lazy boxes).
 
 If you provide the `key` parameter, you are only notified about changes of the specified key.
 

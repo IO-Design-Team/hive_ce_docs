@@ -10,7 +10,7 @@ await box.compact();
 await box.close();
 ```
 
-You can specify your own rules for automatic compaction. Just pass the `compactionStrategy` parameter when you open a box:
+You can specify your own rules for automatic compaction. By default, Hive compacts when more than 60 entries and over 15% of total entries have been deleted. Pass `compactionStrategy` when opening a box to customize this:
 
 ```dart
 final box = await Hive.openBox('myBox', compactionStrategy: (entries, deletedEntries) {
@@ -22,3 +22,19 @@ The `compactionStrategy` above will compact your box when 50 keys have been over
 
 > [!WARNING]
 > **NEVER** access a box from the compaction strategy.
+
+## IsolatedHive
+
+`IsolatedHive` uses `IsolatedCompactionStrategy` instead of a callback:
+
+```dart
+final box = await IsolatedHive.openBox(
+  'myBox',
+  compactionStrategy: const IsolatedCompactionStrategy.threshold(
+    deletedThreshold: 50,
+    deletedRatio: 0.15,
+  ),
+);
+```
+
+You can also use `IsolatedCompactionStrategy.never()` or `IsolatedCompactionStrategy.always()`.

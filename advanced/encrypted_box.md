@@ -2,7 +2,7 @@
 
 Sometimes it is necessary to store data securely on the disk. Hive supports AES-256 encryption out of the box \(literally\).
 
-The only thing you need is a 256-bit \(32 bytes\) encryption key. Hive provides a helper function to generate a secure encryption key using the [Fortuna](https://en.wikipedia.org/wiki/Fortuna_%28PRNG%29) random number generator.
+The only thing you need is a 256-bit (32 bytes) encryption key. Hive provides `Hive.generateSecureKey()` to generate one using `Random.secure()`.
 
 Just pass the key when you open a box:
 
@@ -24,7 +24,6 @@ void main() async {
   }
   final key = await secureStorage.read(key: 'key');
   final encryptionKeyUint8List = base64Url.decode(key!);
-  print('Encryption key Uint8List: $encryptionKeyUint8List');
   final encryptedBox = await Hive.openBox('vaultBox', encryptionCipher: HiveAesCipher(encryptionKeyUint8List));
   encryptedBox.put('secret', 'Hive is cool');
   print(encryptedBox.get('secret'));
@@ -37,4 +36,4 @@ void main() async {
 ## Important:
 
 - Only values are encrypted while keys are stored in plaintext.
-- There is no check if the encryption key is correct. If it isn't, there may be unexpected behavior.
+- On the VM, opening an encrypted box with the wrong key throws a `HiveError`.

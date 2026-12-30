@@ -27,7 +27,7 @@ Some migrations may require manual modifications to the Hive schema file. One ex
 
 ### hive_registrar.g.dart
 
-This file contains an extension method to register all generated adapters.
+This file contains extension methods (`Hive.registerAdapters()` and `IsolatedHive.registerAdapters()`) to register all generated adapters.
 
 ### Example
 
@@ -100,6 +100,19 @@ class Customer {
     this.balance = 0,
   });
 }
+```
+
+## Configuring type IDs
+
+Use `firstTypeId` to change the starting `typeId` (default `0`) and `reservedTypeIds` to skip IDs used elsewhere:
+
+```dart
+@GenerateAdapters(
+  [AdapterSpec<Person>()],
+  firstTypeId: 10,
+  reservedTypeIds: {27},
+)
+part 'hive_adapters.g.dart';
 ```
 
 ## Ignoring fields

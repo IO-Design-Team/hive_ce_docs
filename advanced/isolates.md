@@ -28,6 +28,7 @@ You may be using multiple isolates without even realizing it. Here are some comm
 
 - Most methods are asynchronous due to isolate communication
 - `IsolatedHive` does not support `HiveObject` or `HiveList`
+- Compaction uses [`IsolatedCompactionStrategy`](/advanced/compaction.md#isolatedhive) instead of a function callback
 - Isolate communication adds overhead to non-lazy reads and bulk writes, though synchronous file I/O in the worker isolate can make individual writes, lazy reads, and compaction faster than `Hive` (see the [benchmarks](https://github.com/IO-Design-Team/hive_ce#benchmarks))
 
 > [!TIP]
@@ -44,7 +45,7 @@ print(await box.get('key')); // reading is async
 ```
 
 > [!TIP]
-> `IsolatedHive` does not have out of the box support for running in a Dart-only environment
+> For multi-isolate support outside Flutter, pass a custom `IsolateNameServer` to `IsolatedHive.init(path, isolateNameServer: ...)`.
 
 ## Example
 
