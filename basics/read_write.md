@@ -18,7 +18,7 @@ If the key does not exist, `null` is returned. Optionally you can specify a `def
 final height = box.get('randomKey', defaultValue: 17.5);
 ```
 
-`List`s of `int`, `double`, `bool`, or `String` and `Set`s of `int`, `double`, or `String` preserve their element type. Other `List`s and `Set`s (including `Set<bool>` and collections of custom objects) are returned as `List<dynamic>` / `Set<dynamic>` (use `.cast<SomeType>()`), and `Map`s are returned as `Map<dynamic, dynamic>` (use `.cast<K, V>()`).
+`List`s of `int`, `double`, `bool`, or `String` and `Set`s of `int`, `double`, or `String` preserve their element type. Other `List`s and `Set`s are returned as `List<dynamic>` / `Set<dynamic>` (use `.cast<T>()`), and `Map`s as `Map<dynamic, dynamic>` (use `.cast<K, V>()`).
 
 ## Every object only exists once
 
@@ -48,7 +48,7 @@ In the sample above, only the cached object has been changed and not the underly
 
 ## Write
 
-Writing to a box is almost like writing to a map. All keys have to be UTF-8 strings (max 255 bytes) or unsigned 32-bit integers (`0` to `0xFFFFFFFF`).
+Writing to a box is almost like writing to a map. Keys must be UTF-8 strings (max 255 bytes) or unsigned 32-bit integers.
 
 ```dart
 final box = Hive.box('myBox');

@@ -18,11 +18,11 @@ Each box has its own file in the home directory \(the one you set using `Hive.in
 
 ## Does Hive persist data immediately?
 
-Writes are applied in memory immediately while disk writes happen asynchronously in the background. A write can still be lost if the process is killed before its `Future` completes. On the VM, await the write `Future` and call `box.flush()` (or `Hive.flush()` / `IsolatedHive.flush()`) when you need to guarantee data is flushed to disk. `Hive.initFlutter()` and `IsolatedHive.initFlutter()` also flush open boxes automatically when the app transitions to `hidden` or `detached`.
+Writes are applied in memory immediately and written to disk asynchronously. Await the write `Future` and call `flush()` when you need to guarantee data is on disk.
 
 ## What happens if my app is killed?
 
-Any pending writes that have not finished flushing to disk may be lost, and an incomplete final entry is automatically truncated on the next open via Hive's built-in integrity checking and crash recovery.
+Pending writes that have not been flushed may be lost. Any incomplete final entry is automatically discarded on the next open via Hive's crash recovery.
 
 ## Why is `box.get()` synchronous? Isn't that slow?
 

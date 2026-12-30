@@ -3,21 +3,19 @@
 Hive CE has a configurable logging system via `HiveLogger`.
 
 ```dart
-// Configure the overall logging level
-// Default: HiveLoggerLevel.debug in debug mode, HiveLoggerLevel.info in release mode
-// Available levels: verbose, debug, info, warn, error
+// Configure the overall logging level (defaults to debug in debug mode, info in release)
 HiveLogger.level = HiveLoggerLevel.error;
 
-// Disable individual warnings (all default to true)
+// Disable individual warnings (all enabled by default)
 HiveLogger.unsafeIsolateWarning = false;
 ```
 
 ## Warning flags
 
-| Flag                         | Description                                                                                             |
-| :--------------------------- | :------------------------------------------------------------------------------------------------------ |
-| `bigIntWarning`              | Warns when writing integers `>= 2^53` that may lose precision when stored as 64-bit floats.             |
-| `unsafeIsolateWarning`       | Warns when calling `Hive.init()` from a non-main isolate (automatically disabled when running tests).   |
-| `unmatchedIsolationWarning`  | Warns when opening a box with `Hive` that was previously opened with `IsolatedHive`.                    |
-| `noIsolateNameServerWarning` | Warns when initializing `IsolatedHive` without an `IsolateNameServer`.                                  |
-| `crcRecomputeWarning`        | Warns when an encrypted `IsolatedHive` box contains legacy frames requiring CRC recomputation on read.  |
+| Flag                         | Triggers when                                                                  |
+| :--------------------------- | :----------------------------------------------------------------------------- |
+| `bigIntWarning`              | Writing integers `>= 2^53` (potential 64-bit float precision loss).            |
+| `unsafeIsolateWarning`       | Calling `Hive.init()` from a non-main isolate.                                 |
+| `unmatchedIsolationWarning`  | Opening a box with `Hive` that was previously opened with `IsolatedHive`.      |
+| `noIsolateNameServerWarning` | Initializing `IsolatedHive` without an `IsolateNameServer`.                    |
+| `crcRecomputeWarning`        | Reading legacy encrypted `IsolatedHive` frames that require CRC recomputation. |

@@ -45,7 +45,7 @@ print(await box.get('key')); // reading is async
 ```
 
 > [!TIP]
-> `IsolatedHive` does not have out-of-the-box multi-isolate support in a Dart-only environment. To use it safely across multiple isolates outside Flutter, pass your own `IsolateNameServer` implementation to `IsolatedHive.init(path, isolateNameServer: ...)`.
+> For multi-isolate support outside Flutter, pass a custom `IsolateNameServer` to `IsolatedHive.init(path, isolateNameServer: ...)`.
 
 ## Example
 

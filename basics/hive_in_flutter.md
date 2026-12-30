@@ -6,15 +6,10 @@ Hive supports all platforms supported by Flutter.
 
 Before you can open a box, Hive needs to know where it can store its data. Android and iOS have very strict rules for allowed directories. You can use the `path_provider` package to get a valid directory.
 
-The `hive_ce_flutter` package provides `Hive.initFlutter()` (and `IsolatedHive.initFlutter()`) which handles setup for you:
-
-- Resolves the storage directory via `path_provider` (passing a relative path appends a subdirectory; an absolute path is used as-is)
-- Registers `ColorAdapter` (default `typeId: 200`) and `TimeOfDayAdapter` (default `typeId: 201`), customizable via `colorAdapterTypeId` and `timeOfDayAdapterTypeId` (pass `useMaterialUi: true` to register `MaterialUiTimeOfDayAdapter` for `package:material_ui`)
-- Enables native zlib CRC32 and AES-256-CBC acceleration for faster box opens and encrypted operations
-- Automatically flushes open `Hive` and `IsolatedHive` boxes when the app lifecycle transitions to `hidden` or `detached`
+The `hive_ce_flutter` package provides `Hive.initFlutter()` and `IsolatedHive.initFlutter()` to handle setup for you. They also register `ColorAdapter` and `TimeOfDayAdapter`, enable native CRC32 and AES-256 acceleration, and flush open boxes when the app is hidden or detached.
 
 > [!TIP]
-> `package:hive_ce_flutter/hive_ce_flutter.dart` re-exports `package:hive_ce/hive_ce.dart`, so you only need the single import in Flutter apps.
+> `package:hive_ce_flutter/hive_ce_flutter.dart` re-exports `package:hive_ce/hive_ce.dart`, so you only need one import.
 
 ## Listening for changes
 

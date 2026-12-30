@@ -2,7 +2,7 @@
 
 Sometimes it is necessary to store data securely on the disk. Hive supports AES-256 encryption out of the box \(literally\).
 
-The only thing you need is a 256-bit (32 bytes) encryption key. Hive provides `Hive.generateSecureKey()` to generate a cryptographically secure key using Dart's `Random.secure()`.
+The only thing you need is a 256-bit (32 bytes) encryption key. Hive provides `Hive.generateSecureKey()` to generate one using `Random.secure()`.
 
 Just pass the key when you open a box:
 
@@ -36,5 +36,4 @@ void main() async {
 ## Important:
 
 - Only values are encrypted while keys are stored in plaintext.
-- On the VM, opening a non-empty encrypted box with the wrong cipher throws a `HiveError` instead of wiping the box during crash recovery.
-- `Hive.initFlutter()` and `IsolatedHive.initFlutter()` automatically enable native AES-256-CBC acceleration (with a pure-Dart fallback).
+- On the VM, opening an encrypted box with the wrong key throws a `HiveError`.
