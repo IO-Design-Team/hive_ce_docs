@@ -9,8 +9,8 @@ Before you can open a box, Hive needs to know where it can store its data. Andro
 The `hive_ce_flutter` package provides `Hive.initFlutter()` (and `IsolatedHive.initFlutter()`) which handles setup for you:
 
 - Resolves the storage directory via `path_provider` (passing a relative path appends a subdirectory; an absolute path is used as-is)
-- Registers `ColorAdapter` (default `typeId: 200`) and `TimeOfDayAdapter` (default `typeId: 201`), customizable via `colorAdapterTypeId`, `timeOfDayAdapterTypeId`, and `useMaterialUi: true` (to register `MaterialUiTimeOfDayAdapter` for `package:material_ui`)
-- Enables native zlib CRC32, AES-256-CBC, and secure random IV acceleration for faster box opens and encrypted operations
+- Registers `ColorAdapter` (default `typeId: 200`) and `TimeOfDayAdapter` (default `typeId: 201`), customizable via `colorAdapterTypeId` and `timeOfDayAdapterTypeId` (pass `useMaterialUi: true` to register `MaterialUiTimeOfDayAdapter` for `package:material_ui`)
+- Enables native zlib CRC32 and AES-256-CBC acceleration for faster box opens and encrypted operations
 - Automatically flushes open `Hive` and `IsolatedHive` boxes when the app lifecycle transitions to `hidden` or `detached`
 
 > [!TIP]

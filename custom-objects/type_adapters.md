@@ -12,11 +12,13 @@ When you want Hive to use a `TypeAdapter`, you have to register it. Two things a
 Hive.registerAdapter(MyObjectAdapter());
 ```
 
+Pass `override: true` to replace an already registered adapter for the same type or `typeId`.
+
 > [!TIP]
 > Make sure to use `typeId`s consistently. Your changes have to be compatible to previous versions of the box.
 
 > [!TIP]
-> It's recommended to register all `TypeAdapter`s before opening any boxes. To replace an already registered adapter for a type or `typeId`, pass `override: true`: `Hive.registerAdapter(MyObjectAdapter(), override: true)`.
+> It's recommended to register all `TypeAdapter`s before opening any boxes.
 
 ```dart
 import 'package:hive_ce/hive_ce.dart';

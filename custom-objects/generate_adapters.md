@@ -27,7 +27,7 @@ Some migrations may require manual modifications to the Hive schema file. One ex
 
 ### hive_registrar.g.dart
 
-This file contains `HiveRegistrar` (`Hive.registerAdapters()`) and `IsolatedHiveRegistrar` (`IsolatedHive.registerAdapters()`) extension methods to register all generated adapters discovered under `lib/`.
+This file contains extension methods (`Hive.registerAdapters()` and `IsolatedHive.registerAdapters()`) to register all generated adapters under `lib/`.
 
 ### Example
 

@@ -18,7 +18,7 @@ If the key does not exist, `null` is returned. Optionally you can specify a `def
 final height = box.get('randomKey', defaultValue: 17.5);
 ```
 
-`List`s of `int`, `double`, `bool`, or `String` and `Set`s of `int`, `double`, or `String` preserve their element type. Other `List`s and `Set`s (including `Set<bool>` and collections of custom objects) are returned as `List<dynamic>` / `Set<dynamic>`, and `Map`s are returned as `Map<dynamic, dynamic>`. Use `.cast<SomeType>()` to cast them to a specific type.
+`List`s of `int`, `double`, `bool`, or `String` and `Set`s of `int`, `double`, or `String` preserve their element type. Other `List`s and `Set`s (including `Set<bool>` and collections of custom objects) are returned as `List<dynamic>` / `Set<dynamic>` (use `.cast<SomeType>()`), and `Map`s are returned as `Map<dynamic, dynamic>` (use `.cast<K, V>()`).
 
 ## Every object only exists once
 
@@ -48,7 +48,7 @@ In the sample above, only the cached object has been changed and not the underly
 
 ## Write
 
-Writing to a box is almost like writing to a map. All keys have to be UTF-8 strings (max 255 bytes/characters) or unsigned 32-bit integers (`0`–`0xFFFFFFFF`).
+Writing to a box is almost like writing to a map. All keys have to be UTF-8 strings (max 255 bytes) or unsigned 32-bit integers (`0` to `0xFFFFFFFF`).
 
 ```dart
 final box = Hive.box('myBox');
@@ -63,10 +63,10 @@ box.putAll({'key1': 'value1', 42: 'life'});
 ```
 
 You may wonder why writing works without async code. This is one of the main strengths of Hive.  
-The changes are written to the disk as soon as possible in the background but all listeners are notified immediately. If the async operation fails (which it should not), all listeners are notified again with the old values.  
+The changes are written to the disk as soon as possible in the background but all listeners are notified immediately. If the async operation fails \(which it should not\), all listeners are notified again with the old values.  
 If you want to make sure that a write operation is successful, just await its `Future`.
 
-This works differently for [lazy boxes](/advanced/lazy_box.md): As long as the `Future` returned by `put()` did not finish, `get()` returns the old values (or `null` if it doesn't exist).
+This works differently for [lazy boxes](/advanced/lazy_box.md): As long as the `Future` returned by `put()` did not finish, `get()` returns the old values \(or `null` if it doesn't exist\).
 
 The following code shows the difference:
 

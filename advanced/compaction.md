@@ -39,6 +39,6 @@ final box = await IsolatedHive.openBox(
 
 Available strategies:
 
-- `IsolatedCompactionStrategy.threshold(deletedThreshold: ..., deletedRatio: ...)` — compacts when deleted entries exceed both the count and ratio thresholds
-- `IsolatedCompactionStrategy.never()` — disables automatic compaction
-- `IsolatedCompactionStrategy.always()` — compacts after every write/delete
+- `IsolatedCompactionStrategy.threshold(deletedThreshold: ..., deletedRatio: ...)`: compacts when deleted entries exceed both the count and ratio thresholds
+- `IsolatedCompactionStrategy.never()`: disables automatic compaction
+- `IsolatedCompactionStrategy.always()`: always compacts when there are deleted entries

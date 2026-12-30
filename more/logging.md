@@ -9,18 +9,14 @@ Hive CE has a configurable logging system via `HiveLogger`.
 HiveLogger.level = HiveLoggerLevel.error;
 
 // Disable individual warnings (all default to true)
-HiveLogger.bigIntWarning = false;
 HiveLogger.unsafeIsolateWarning = false;
-HiveLogger.unmatchedIsolationWarning = false;
-HiveLogger.noIsolateNameServerWarning = false;
-HiveLogger.crcRecomputeWarning = false;
 ```
 
 ## Warning flags
 
 | Flag                         | Description                                                                                             |
 | :--------------------------- | :------------------------------------------------------------------------------------------------------ |
-| `bigIntWarning`              | Warns when writing integers `>= 2^53` that lose precision when stored as 64-bit floats.                 |
+| `bigIntWarning`              | Warns when writing integers `>= 2^53` that may lose precision when stored as 64-bit floats.             |
 | `unsafeIsolateWarning`       | Warns when calling `Hive.init()` from a non-main isolate (automatically disabled when running tests).   |
 | `unmatchedIsolationWarning`  | Warns when opening a box with `Hive` that was previously opened with `IsolatedHive`.                    |
 | `noIsolateNameServerWarning` | Warns when initializing `IsolatedHive` without an `IsolateNameServer`.                                  |
